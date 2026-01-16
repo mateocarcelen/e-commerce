@@ -147,4 +147,4 @@ Thumbs.db
 # Carpetas de construcción/compilación (si usas TypeScript o Babel)
 dist/
 build/
-package-lock.json
+package-lock.json+
