@@ -23,6 +23,12 @@ const listaProductos = [
     imagen: "https://dummyimage.com/200x200/000/fff&text=Laptop"
 },
 {
+    nombre: "Mac Air",
+    precio: 800,
+    categoria: "computadores",
+    imagen: "https://dummyimage.com/200x200/000/fff&text=Mac+Air"
+},
+{
     nombre: "PC Desktop Gamer",
     precio: 1200,
     categoria: "computadores",
@@ -45,7 +51,43 @@ const listaProductos = [
     precio: 80,
     categoria: "perifericos",
     imagen: "https://dummyimage.com/200x200/000/fff&text=Teclado"
-}
+},
+{
+    nombre: "Iphone 17",
+    precio: 1090,
+    categoria: "telefonos",
+    imagen: "https://dummyimage.com/200x200/000/fff&text=iPhone+17"
+},
+{
+    nombre: "Samsung S21",
+    precio: 1000,
+    categoria: "telefonos",
+    imagen: "https://dummyimage.com/200x200/000/fff&text=Samsung+S21"
+},
+{
+    nombre: "Google Pixel",
+    precio: 990,
+    categoria: "telefonos",
+    imagen: "https://dummyimage.com/200x200/000/fff&text=Google+Pixel"
+},
+{
+    nombre: "Xbox Serie X",
+    precio: 650,
+    categoria: "consolas",
+    imagen: "https://dummyimage.com/200x200/000/fff&text=Xbox+Serie+X"
+},
+{
+    nombre: "PlayStation 5",
+    precio: 600,
+    categoria: "consolas",
+    imagen: "https://dummyimage.com/200x200/000/fff&text=Playstation+5"
+},
+{
+    nombre: "Nintendo Switch 2",
+    precio: 450,
+    categoria: "consolas",
+    imagen: "https://dummyimage.com/200x200/000/fff&text=Nintendo+Switch+2"
+},
 ];
 
 
