@@ -1,0 +1,69 @@
+[
+    {
+        "nombre": "Laptop Pro",
+        "precio": 850,
+        "categoria": "computadores",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=Laptop"
+    },
+    {
+        "nombre": "PC Desktop Gamer",
+        "precio": 1200,
+        "categoria": "computadores",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=PC+Gamer"
+    },
+    {
+        "nombre": "Audifonos Sony",
+        "precio": 125,
+        "categoria": "perifericos",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=Audifonos"
+    },
+    {
+        "nombre": "Mouse ergonómico",
+        "precio": 50,
+        "categoria": "perifericos",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=Mouse"
+    },
+    {
+        "nombre": "Teclado Mecánico",
+        "precio": 80,
+        "categoria": "perifericos",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=Teclado"
+    },
+    
+    {
+        "nombre": "iPhone 17 Pro",
+        "precio": 1100,
+        "categoria": "telefonos",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=iPhone+17"
+    },
+    {
+        "nombre": "Google Pixel 10",
+        "precio": 950,
+        "categoria": "telefonos",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=Pixel+10"
+    },
+    {
+        "nombre": "Samsung Galaxy S21",
+        "precio": 600,
+        "categoria": "telefonos",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=Galaxy+S21"
+    },
+    {
+        "nombre": "PlayStation 5",
+        "precio": 500,
+        "categoria": "consolas",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=PS5"
+    },
+    {
+        "nombre": "Xbox Series X",
+        "precio": 480,
+        "categoria": "consolas",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=Xbox"
+    },
+    {
+        "nombre": "Nintendo Switch 2",
+        "precio": 400,
+        "categoria": "consolas",
+        "imagen": "https://dummyimage.com/200x200/000/fff&text=Switch+2"
+    }
+]

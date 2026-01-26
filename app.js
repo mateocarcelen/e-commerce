@@ -1,5 +1,8 @@
 // 1. Importar la librería para crear aplicaciones Web
 const express = require('express');
+const mongoose = require('mongoose');
+// Importar el modelo de Producto
+const Producto = require('./models/Producto');
 
 // 2. Crear una instacia de express (aplicación principal)
 const app = express();
@@ -11,88 +14,26 @@ const PORT = 3000;
 // Establecer EJS como motor de vistas
 app.set('view engine', 'ejs');
 
+// Agregar esta línea para ser explícitos con la ruta
+app.set('views', './views');
+
 // Establecer la carpeta publica con elementos estáticos
 app.use(express.static('public'));
 
-// Simular una lista de productos
-const listaProductos = [
-    {
-    nombre: "Laptop Pro",
-    precio: 850,
-    categoria: "computadores",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=Laptop"
-},
-{
-    nombre: "Mac Air",
-    precio: 800,
-    categoria: "computadores",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=Mac+Air"
-},
-{
-    nombre: "PC Desktop Gamer",
-    precio: 1200,
-    categoria: "computadores",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=PC+Gamer"
-},
-{
-    nombre: "Audifonos Sony",
-    precio: 125,
-    categoria: "perifericos",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=Audifonos"
-},
-{
-    nombre: "Mouse ergonómico",
-    precio: 50,
-    categoria: "perifericos",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=Mouse"
-},
-{
-    nombre: "Teclado Mecánico",
-    precio: 80,
-    categoria: "perifericos",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=Teclado"
-},
-{
-    nombre: "Iphone 17",
-    precio: 1090,
-    categoria: "telefonos",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=iPhone+17"
-},
-{
-    nombre: "Samsung S21",
-    precio: 1000,
-    categoria: "telefonos",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=Samsung+S21"
-},
-{
-    nombre: "Google Pixel",
-    precio: 990,
-    categoria: "telefonos",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=Google+Pixel"
-},
-{
-    nombre: "Xbox Serie X",
-    precio: 650,
-    categoria: "consolas",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=Xbox+Serie+X"
-},
-{
-    nombre: "PlayStation 5",
-    precio: 600,
-    categoria: "consolas",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=Playstation+5"
-},
-{
-    nombre: "Nintendo Switch 2",
-    precio: 450,
-    categoria: "consolas",
-    imagen: "https://dummyimage.com/200x200/000/fff&text=Nintendo+Switch+2"
-},
-];
+// ---- CONEXION CON MONGODB ----
+mongoose.connect('mongodb://127.0.0.1:27017/tienda')
+    .then(() => console.log("[ OK ] Conectado a MongoDB local"))
+    .catch(err => console.log("[FAIL] Error de conexión:", err));
 
+ // Para que pueda recibir y procesar informacion de los formularios
+ app.use(express.json());
+app.use(express.urlencoded({ extended: true }));   
 
 // -- RUTAS --
-app.get('/', (req, res) => {
+app.get('/', async (req, res) => {
+    // Consultamos la base de datos EN CADA petición
+    const listaProductos = await Producto.find();
+
     // Renderizar la plantilla con los datos proporcionados
     res.render('index', { 
         productos: listaProductos, 
@@ -100,19 +41,66 @@ app.get('/', (req, res) => {
     }); 
 });
 
+
+//RUTA agregada para DETALLES DE PRODUCTOS 
+app.get('/producto/:id', async (req, res) => {
+    try {
+        const producto = await Producto.findById(req.params.id);
+        res.render('detalle', { producto, titulo: "Detalle del Producto" });   
+     } catch (error) {
+        res.status(404).send("Producto no encontrado");
+    }
+});
+
+app.use(express.urlencoded({ extended: true })); // Para procesar formularios
+
+
 // Ruta dinámica para categorías
-app.get('/categoria/:nombreCategoria', (req, res) => {
+app.get('/categoria/:nombreCategoria', async (req, res) => {
     const cat = req.params.nombreCategoria;
     
-    // Filtramos el arreglo según la categoría de la URL
-    const productosFiltrados = listaProductos.filter(
-        p => p.categoria === cat);
-    
-    res.render('index', { 
-        productos: productosFiltrados, 
-        titulo: cat.charAt(0).toUpperCase() + cat.slice(1) // Para poner la primera letra en mayúscula
-    });
+    try {
+        // Dejamos que MongoDB haga el filtro (más eficiente)
+        const productosFiltrados = await Producto.find({ categoria: cat });
+        
+        res.render('index', { 
+            productos: productosFiltrados, 
+            titulo: cat.charAt(0).toUpperCase() + cat.slice(1)
+        });
+    } catch (error) {
+        res.status(500).send("Error al filtrar categorías");
+    }
 });
+
+// --- NUEVAS RUTAS DE ADMINISTRACIÓN ---
+
+// 1. Ver la tabla de productos (Panel de control)
+app.get('/admin', async (req, res) => {
+    const lista = await Producto.find();
+    res.render('admin', { productos: lista, titulo: "Panel de Control" });
+});
+
+// 2. Ver el formulario para agregar
+app.get('/admin/nuevo', (req, res) => {
+    res.render('formulario', { titulo: "Agregar Nuevo Producto" });
+});
+
+// 3. Acción de guardar el producto
+app.post('/admin/nuevo', async (req, res) => {
+    try {
+        await Producto.create(req.body); // Guarda los datos del formulario
+        res.redirect('/admin'); // Redirige a la tabla
+    } catch (err) {
+        res.send("Error al guardar");
+    }
+});
+
+// 4. Acción de eliminar
+app.post('/admin/eliminar/:id', async (req, res) => {
+    await Producto.findByIdAndDelete(req.params.id);
+    res.redirect('/admin');
+});
+
 
 // 5. Encender el servidor
 app.listen(PORT, () =>{

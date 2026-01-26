@@ -8,20 +8,19 @@
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #CC0000;">
-        <div class="container">
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #CC0000;">        <div class="container">
         <a class="navbar-brand" href="/">🚀 TechStore</a>
         <div class="navbar-nav">
             <a class="nav-link" href="/categoria/computadores">Computadores</a>
             <a class="nav-link" href="/categoria/perifericos">Periféricos</a>
             <a class="nav-link" href="/categoria/telefonos">Telefonos</a>
-            <a class="nav-link" href="/categoria/consolas">Consolas</a>
-
+            <a class="nav-link" href="/categoria/consolas">Consolas</a>            
         </div>
     </div>
     </nav>
 
     <div class="container mt-5">
+        <p>Depuración: Hay <%= productos.length %> productos encontrados.</p>
         <h1 class="text-center mb-4"><%= titulo %></h1>
 
         <div class="row">
@@ -32,8 +31,7 @@
                         <div class="card-body text-center">
                             <h5 class="card-title"><%= item.nombre %></h5>
                             <p class="card-text text-success fw-bold">$<%= item.precio %></p>
-                            <button class="btn btn-primary">Comprar Ahora</button>
-                        </div>
+                            <a href="/producto/<%= item._id %>" class="btn btn-primary">Ver Detalles</a>                        </div>
                     </div>
                 </div>
             <% }) %>
@@ -50,8 +48,8 @@
 
         </div>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </body>
-</html>
+</html> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
